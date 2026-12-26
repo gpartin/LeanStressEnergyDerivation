@@ -8,12 +8,17 @@ energy-transport part of a stress–energy derivation:
 - The first spatial moment of regional energy has a derivative equal to the oriented interface current.
 - The native centered update obeys the corresponding identity **with its centered work defect retained**.
 - C19 face and edge offsets give a unique parallel vector representation of each directed bond power, with geometric factors 1 and 1/2.
+- The full reciprocal Ψ–χ update has an exact finite domain of dependence on the native bond graph. A perturbation outside the required C19 halo cannot alter either field or a regional energy measurement during the stated number of updates.
+- The C19 halo has an explicit face/edge path certificate. A path of `n` native hops changes any cube coordinate by at most `n` and its total coordinate displacement by at most `2n`.
 
 This is the energy row (`T⁰⁰`, `T⁰ᵃ`) of a prospective stress–energy tensor.
 The spatial momentum density and stress (`Tᵃ⁰`, `Tᵃᵇ`) and a controlled
 continuum tensor limit are **not yet derived**. No Einstein equation, exact
 nonlinear stepwise Hamiltonian conservation, or Lorentz symmetry follows from
 these theorems.
+
+The causal result is for the finite synchronous native update and its graph
+neighborhood. It does not fix a physical light speed or supply an SI ruler.
 
 The action has native complex Ψ and χ fields, C19 face weight 2, edge weight 1,
 χ₀ = 19 and normalized kinetic weight B = 1 at this Core pin. No field,

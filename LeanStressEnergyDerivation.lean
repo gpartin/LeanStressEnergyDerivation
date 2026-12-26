@@ -3,5 +3,11 @@ module
 public import LeanStressEnergyDerivation.EnergyMoment
 public import LeanStressEnergyDerivation.CenteredBalance
 public import LeanStressEnergyDerivation.SpatialFlux
+public import LeanStressEnergyDerivation.Locality
+public import LeanStressEnergyDerivation.CausalCone
+public import LeanStressEnergyDerivation.EnergyCausality
+public import LeanStressEnergyDerivation.C19Cone
+public import LeanStressEnergyDerivation.C19Speed
+public import LeanStressEnergyDerivation.C19Path
 public import LeanStressEnergyDerivation.Audit
 

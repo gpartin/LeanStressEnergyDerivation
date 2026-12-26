@@ -12,6 +12,9 @@
 1. **Native energy transfer — closed.** Import the actual C19 action-gradient interface power. Prove skew symmetry, zero total internal divergence, and the weighted interface-moment identity. `EnergyMoment.lean`.
 2. **Energy-moment evolution — closed.** Derive the continuous-time energy-moment rate and the exact centered-update identity with the native work defect. `EnergyMoment.lean`, `CenteredBalance.lean`.
 3. **C19 spatial direction — closed.** Derive face/edge squared lengths and the unique parallel vector flux whose bond projection is the native scalar power. `SpatialFlux.lean`.
-4. **Physical spatial stress and continuum conservation — open.** Derive the native momentum-density readout and its balance including any discrete translation defect. Prove an action-level refinement bridge and control that defect. Only then assert a full tensor with `∂_μ T^{μν}=0` in a specified continuum regime.
+4. **Native action locality — closed.** Show that every onsite and bond gradient, and then the complete reciprocal update, is determined by the one-bond halo of a region. `Locality.lean`.
+5. **Finite energy causality — closed.** Iterate that locality for the two committed layers; prove regional energy, including the bond share and centered velocity, is insensitive to a perturbation outside its `(n+1)`-bond cone after `n` updates. `CausalCone.lean`, `EnergyCausality.lean`.
+6. **Canonical C19 path geometry — closed.** Identify the abstract bond halo with the exact eighteen-neighbor face/edge halo, extract a path certificate for every cone membership, and bound coordinate displacement of its hop labels. `C19Cone.lean`, `C19Speed.lean`, `C19Path.lean`.
+7. **Physical spatial stress and continuum conservation — open.** Derive the native momentum-density readout and its balance including any discrete translation defect. Prove an action-level refinement bridge and control that defect. Only then assert a full tensor with `∂_μ T^{μν}=0` in a specified continuum regime.
 
-The first three stages are a precise finite energy-transport result. Stage 4 is necessary for the full stress–energy claim and for a LeanPool card bearing that claim.
+The first six stages are finite energy-transport and causal-domain results. Stage 7 is necessary for the full stress–energy claim. The LeanPool card is scoped to the first six stages.
