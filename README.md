@@ -41,3 +41,5 @@ See [DERIVATION.md](DERIVATION.md) for the staged proof chain and
 ## Research preprint
 
 [Native Energy Transport and Finite Causal Domains from a Two-Field C19 Lattice Action](https://doi.org/10.5281/zenodo.25672429) (version 1.0, December 26, 2026). [Archived manuscript and source](paper/README.md) · [Concept DOI](https://doi.org/10.5281/zenodo.25672428) · [LeanPool submission #1599](https://github.com/LeanPool/lean-pool/pull/1599).
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
