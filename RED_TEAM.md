@@ -2,7 +2,7 @@
 
 ## Critical finding: only the energy row is closed
 
-`energyMoment_hasDerivAt` and `centered_energy_moment_balance` concern energy flow. A full rank-two stress–energy tensor needs spatial momentum density, momentum flux, and a controlled limit. The exact finite C19 lattice has only discrete spatial translations; a continuum Noether momentum law cannot be silently asserted. **Fix:** keep the LeanPool project claim to native energy transport until Stage 4 is proved. Do not introduce a structure with an assumed divergence-zero field.
+`energyMoment_hasDerivAt` and `centered_energy_moment_balance` concern energy flow. Stage 7 derives only the planar axial momentum and stress from the native centered update. Its onsite remainder measures the discrepancy between the nonlinear force contraction and the second-neighbor potential difference. Its area remainder measures the analogous discrepancy between the tangent and the finite exterior-area increment. Both are calculated from the middle layer. No conservation or cancellation assumption is used. Flux telescopes over a ring, leaving the two remainders in the total balance. A full rank-two tensor and a controlled continuum limit remain open.
 
 ## High finding: centered evolution has a work defect
 

@@ -9,5 +9,6 @@ public import LeanStressEnergyDerivation.EnergyCausality
 public import LeanStressEnergyDerivation.C19Cone
 public import LeanStressEnergyDerivation.C19Speed
 public import LeanStressEnergyDerivation.C19Path
+public import LeanStressEnergyDerivation.MomentumWindow
 public import LeanStressEnergyDerivation.Audit
 
