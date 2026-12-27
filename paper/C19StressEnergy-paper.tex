@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,array}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Native Energy Transport and Finite Causal Domains from a Two-Field C19 Lattice Action}
+\author{Greg D. Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 26, 2026 \quad Version 1.0}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+A finite reciprocal cubic lattice action with two complex vector fields supplies exact regional energy and directed interface power. From these native quantities we derive the action-generator derivative of the first spatial energy moment, an exact centered-step moment balance retaining the nonlinear work defect, and the unique parallel bond-flux representation whose projection recovers the native scalar power. The actual two-layer nonlinear update also gives a finite domain of dependence for both fields; measured regional energy requires one additional bond halo because the potential is shared across boundary bonds. A constructive path characterization of the C19 halo bounds every coordinate displacement by the number of updates and total absolute coordinate displacement by twice that number. These are machine-checked finite-lattice results, scoped to the energy row of a prospective stress--energy tensor. Neither the physical spatial stress tensor nor continuum conservation, Einstein coupling, a calibrated physical light cone, or empirical validity is established. The pinned formalization was submitted for LeanPool review in pull request 1599 on December 26, 2026 (Pacific time).
+\end{abstract}
+
+\section{Native action and energy transport question}
+Energy conservation in continuum field theory is associated with time-translation symmetry (Noether's theorem \cite{noether}). A discrete variational update, however, does not in general conserve the original continuous Hamiltonian exactly \cite{marsden}. For the prescribed C19 action, the question is whether one can derive the spatial transport of energy without assuming a continuum stress--energy tensor or erasing finite-step residuals. We additionally ask which sites can influence a given local readout under the \emph{full} coupled nonlinear update.
+
+Let each site $x$ carry complex vectors $\Psi_x,\chi_x\in\C^3$ and write $q_x=(\Psi_x,\chi_x)$, $W_x=\chi_x\times\Psi_x$, $\rho_\Psi=\norm{\Psi_x}^2$ and $\rho_\chi=\norm{\chi_x}^2$. The finite reciprocal lattice has 18 directed neighbor offsets: six axis faces (weight 2) and twelve face diagonals with two nonzero coordinates equal to $\pm1$ (weight 1). The 19th point of C19 is the central site, not a bond. At the pinned Core revision the constants are $\chi_0=\kappa=19$ and the two kinetic weights are equal ($B=1$). The kinetic term is $\frac12\sum_x(\norm{\dot\Psi_x}^2+\norm{\dot\chi_x}^2)$ and the potential on the lattice is
+\begin{align}
+U(q)={}&\sum_x\left[\frac{(\rho_\chi-361)^6}{4\,19^8}
+       +\frac{\rho_\Psi\rho_\chi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+ &+\sum_{x,d}w_d\left[
+ \frac{\norm{W_x-W_{x+d}}^2}{2\cdot361}
+ +\frac{\norm{\chi_x-\chi_{x+d}}^2}{2}\right].\nonumber
+\end{align}
+Both directed bond copies are included. On the reciprocal C19 geometry, set $G_x=\sum_d w_d(W_x-W_{x+d})$ and $H_x=\sum_d w_d(\chi_x-\chi_{x+d})$. The force equations are
+\begin{align}
+\ddot\Psi_x&=-(\rho_\Psi+\rho_\chi)\Psi_x
+              -\frac{2}{361}G_x\times\overline{\chi_x},\\
+\ddot\chi_x&=-\left(\rho_\Psi+
+               \frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_x
+              -\frac{2}{361}\overline{\Psi_x}\times G_x-2H_x .
+\end{align}
+The actual native discrete dynamics evolves both layers of the state, with
+\[
+q^+=2q-q^-+h^2 a(q),\qquad a(q)=-\nabla U(q),
+\]
+using the real inner product on complex field components. These are fixed mathematical inputs of the shared C19Core formalization \cite{core}. The following results use its action gradients and update; there is no extra interaction, independently chosen flux law, or assumption of continuum translational invariance.
+
+\section{Regional energy and native interface power}
+For clarity write $u_x(q)$ for the site potential and $V_e(q)$ for the potential of one directed bond $e=(s,t)$, including its native weight. If $R$ is a region of the finite site set, use the indicator $I_R$ and the share
+\[
+ b_R(e)=\frac{I_R(s)+I_R(t)}{2}.
+\]
+The energy used in the Core proof is
+\begin{align}
+ U_R(q)&=\sum_{x\in R} u_x(q)+\sum_e b_R(e)V_e(q),\\
+ E_R(q,v)&=\sum_{x\in R}\tfrac12\norm{v_x}^2+U_R(q).
+\end{align}
+Here $\norm{v_x}^2$ sums the squared norms of the two velocity fields. In particular a bond that crosses the boundary of $R$ contributes half of its own directed potential; a bond with both endpoints outside contributes zero. Taking $R$ to be the whole finite site set recovers the native Hamiltonian.
+
+Denote the real pairing of the two site vectors by $\langle \ ,\ \rangle_{\R}$, and the endpoint gradient of $V_e$ at $x$ by $g_{e,x}(q)$. Define
+\begin{equation}
+ P_e(q,v)=\tfrac12\bigl(\langle g_{e,s},v_s\rangle_{\R}
+                        +\langle g_{e,t},v_t\rangle_{\R}\bigr).
+\label{eq:power}
+\end{equation}
+The outward power computed from the action is
+\[
+ O_R(q,v)=\sum_e [I_R(s)-I_R(t)]P_e(q,v).
+\]
+The sign convention is that positive $O_R$ leaves $R$. Opposite orientation copies are not discarded. For a partition into blocks $R_b$, define the interface current
+\[
+ J_{bc}(q,v)=\sum_e
+ [I_{R_b}(s)I_{R_c}(t)-I_{R_c}(s)I_{R_b}(t)]P_e(q,v).
+\]
+These definitions are the inherited \texttt{EnergyBalance} quantities in C19Core, not phenomenological energy-flow ansatzes. The partition property and antisymmetry give
+\[
+ J_{bc}=-J_{cb},\qquad \sum_c J_{bc}=O_{R_b},
+ \qquad \sum_b O_{R_b}=0.
+\]
+The action gives the regional work identity
+\[
+ \sum_{x\in R}\langle\nabla_x U(q),v_x\rangle_{\R}
+   = D U_R(q)[v]+O_R(q,v).
+\]
+Together with $a(q)=-\nabla U(q)$, it implies that the derivative of $E_R$ along the instantaneous generator $(v,a(q))$ equals $-O_R$. This derivative is of an affine tangent line through the state in the finite state space; no existence theorem for an entire continuous-time trajectory is required.
+
+\section{Exact first spatial moment}
+Supply a block coordinate $X_b\in\R$ (or one component of a three-coordinate readout). Define
+\[
+ M_X(q,v)=\sum_b X_b E_{R_b}(q,v).
+\]
+Using the above current antisymmetry and swapping block summation indices,
+\begin{align}
+ \sum_b X_b O_{R_b}
+ &=\sum_{b,c}X_bJ_{bc}\\
+ &=\tfrac12\sum_{b,c}(X_b-X_c)J_{bc}.\nonumber
+\end{align}
+Consequently the exact first moment derivative along the native generator is
+\begin{equation}
+ \left.\frac{d}{dt}M_X(q+tv,v+t a(q))\right|_{t=0}
+    =\mathcal{J}_X(q,v)
+    =\tfrac12\sum_{b,c}(X_c-X_b)J_{bc}.
+\label{eq:moment}
+\end{equation}
+Adding a constant to all $X_b$ leaves $\mathcal{J}_X$ unchanged, a useful check on independence of the chosen coordinate origin. The coordinate functions are supplied observables, not a derived physical ruler. Equation \eqref{eq:moment} is the action-level energy moment, with a scalar interface law and a separately defined directional readout.
+
+\section{Finite-step identity and the work defect}
+For the native update, with $h\neq0$, define
+\[
+ v^-=\frac{q-q^-}{h},\qquad
+ v^+=\frac{q^+-q}{h},\qquad
+ \bar v=\frac{v^-+v^+}{2}.
+\]
+Define the regional centered work defect
+\[
+ D_R=U_R(q^+)-U_R(q)-h\,D U_R(q)[\bar v].
+\]
+This quantity is computed from the original potential. It is not an unknown correction fitted to an energy equation. The difference of kinetic energies equals the exact work of $a(q)$ against $h\bar v$ because $v^+-v^-=h a(q)$. Combining this with the regional work identity gives
+\[
+ E_R(q^+,v^+)-E_R(q,v^-)=-h O_R(q,\bar v)+D_R.
+\]
+Weighting by block coordinates and summing yields
+\begin{equation}
+ M_X(q^+,v^+)-M_X(q,v^-)
+   = h\mathcal J_X(q,\bar v)+
+      \sum_b X_b D_{R_b}.
+\label{eq:step}
+\end{equation}
+This is an equality, not an asymptotic estimate. In particular the last term is \emph{retained}; the proof does not assert it vanishes for a nonlinear finite step. Even on a complete partition the cancellation of all internal interface powers does not eliminate the sum of the work defects. A uniform continuum-limit bound on this defect is not proved in the reported snapshot.
+
+\section{Native face and edge flux projection}
+A directional C19 bond has integer offset $d_e\in\Z^3$. Its squared length $\ell_e^2=\sum_a d_{e,a}^2$ is exactly 1 for the six axis faces and 2 for the twelve diagonals. With the scalar native bond power \eqref{eq:power}, the vector flux representation
+\begin{equation}
+ \mathbf F_e=\frac{P_e}{\ell_e^2}\,d_e
+ \quad\text{satisfies}\quad
+ d_e\cdot \mathbf F_e=P_e.
+\label{eq:projection}
+\end{equation}
+Indeed $d_e\cdot(\gamma d_e)=\gamma\ell_e^2$, and $\ell_e^2>0$ implies that the coefficient must be $P_e/\ell_e^2$. Thus the normalization is 1 on a face and $1/2$ on an edge, and this representation is unique \emph{among vectors parallel to that bond}. The orthogonal component of a general vector would be undetermined by a scalar projection alone. This is a geometric encoding of native energy transport; the native bond weight is already included in $P_e$ and must not be inserted again in the projection.
+
+\section{Finite domain of dependence in the full update}
+The current-layer onsite gradient depends only on the site; every incident bond gradient depends only on its two endpoint states. Let $H(R)$ denote the closed halo of $R$ on the bond graph: include $R$ itself and every site joined by a native bond to a site in $R$. Let $H^0(R)=R$ and $H^{n+1}(R)=H^n(H(R))$.
+
+For two native histories, if the old and current states agree on $H(R)$ then their next layers agree on $R$. This follows directly because both the onsite and incident bond gradients agree there, and the old/current terms in the centered recurrence agree. No linearization, small-amplitude assumption or freezing of the other field is used.
+
+Write $S_h^n(q^-,q)$ for the ordered pair of committed layers after $n$ updates. Induction gives the finite-domain theorem:
+\[
+ \left.
+ \begin{array}{l}
+ q^-=r^-\text{ on } H^n(R),\\
+ q=r\text{ on }H^n(R)
+ \end{array}
+ \right\}
+ \Longrightarrow
+ S_h^n(q^-,q)=S_h^n(r^-,r)\text{ on }R.
+\]
+The equality of pairs preserves both fields componentwise on $R$ in both layers; any readout of the current layer that depends only on $R$ consequently also agrees. A single snapshot is not generally sufficient for this second-order update.
+
+Measured energy needs more information than just pointwise state equality. Its boundary shares involve endpoints outside $R$ and its velocity is the step difference between the two committed layers. Agreement on $H(R)$ suffices for equality of this regional energy. Applying the pair-domain theorem with region $H(R)$ proves that initial pair agreement on $H^{n+1}(R)$ guarantees equality of the measured regional energy after $n$ updates. The one extra halo is sufficient to cover the bond shares; the statement is not a minimal-support certificate for every specific state or readout.
+
+\section{C19 path characterization and native distances}
+For the reciprocal C19 geometry, the abstract bond halo equals the halo generated by the 18 face and edge offsets. Membership in $H^n(R)$ is equivalent to existence of a length-$n$ walk of optional directions (stay in place or take an allowed hop) from the given site to $R$. This equivalence is constructive in both directions: inductively unfold a halo membership to prepend a hop, or fold the walk from its terminal region membership.
+
+For a walk with active offset labels $d_1,\ldots,d_m$, $m\le n$, define $D_a=\sum_{k=1}^m d_{k,a}$. Each label satisfies $|d_{k,a}|\le1$ and $\sum_a |d_{k,a}|\le2$. The triangle inequality gives the proved bounds
+\begin{equation}
+ |D_a|\le n \quad(a=1,2,3),
+ \qquad \sum_{a=1}^3 |D_a|\le 2n.
+\label{eq:path}
+\end{equation}
+These are sums of native hop labels, including on abstract finite reciprocal lattices where a path may wrap or its endpoint need not possess an unwrapped coordinate. They express a finite synchronous graph propagation domain, not a physical velocity in meters per second, an isotropic Lorentz cone, or a statement that every possible hop actually carries a disturbance.
+
+\section{Machine-checked results and scope}
+The source snapshot is \href{https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c}{\texttt{fafdcd9bffcc3a0e0457168619d78bc5fb8c193c}} \cite{source}, with Lean 4.36.0 and shared C19Core pinned at \texttt{57b1b5123c87c1682579c48e507bd1827476f6d5}. The owner build and axiom audit passed according to the submission record; the LeanPool port was submitted as PR 1599 \cite{pool}. The table below records the exact owner theorem names (namespace \texttt{StressEnergy}); their hypotheses and conclusions define the claim boundaries. 
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.49\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}}
+\hline
+\textbf{Theorem (module)} & \textbf{Scope}\\ \hline
+\texttt{energyMoment\_hasDerivAt} (EnergyMoment) & Finite partition; instantaneous action-generator derivative.\\
+\texttt{centered\_energy\_moment\_balance} (CenteredBalance)& Exact native step for $h\ne0$; defect retained.\\
+\texttt{directedEnergyFlux\_projection} and \texttt{parallel\_flux\_unique} (SpatialFlux)& Exact projection and uniqueness only in the parallel class.\\
+\texttt{pair\_finite\_domain} (CausalCone)& Both committed layers on the $n$-bond halo.\\
+\texttt{measured\_energy\_finite\_domain} (EnergyCausality)& Initial agreement on the $(n+1)$-bond halo.\\
+\texttt{c19\_cone\_has\_bounded\_path} (C19Path)& Length-$n$ optional-direction certificate and label bounds.\\
+\hline
+\end{tabular}
+\end{center}
+The underlying regional balance is reused from the Core coarse-graining module \texttt{EnergyBalance}; block-coordinate translation-flux algebra also appears in the earlier phase-link conservation research \cite{phase}. The new contribution of this pin is the combined energy moment derivative, exact centered-step moment equation, bond flux geometry, and explicit C19 halo and path proof chain. In the usual stress--energy notation these results address native analogues of energy density and energy flux ($T^{00}$ and $T^{0a}$) rather than a complete tensor. Momentum density and spatial stress ($T^{a0}$ and $T^{ab}$), the refinement bridge to $\partial_\mu T^{\mu\nu}=0$, and coupling to a physical metric are not concluded from these results. Subsequent investigations of momentum balance on selected geometries are outside this archived snapshot.
+
+\section*{Reproducibility, attribution and license}
+The owner repository includes \texttt{DERIVATION.md}, \texttt{RED\_TEAM.md}, a locked Lake manifest and an axiom audit in \texttt{LeanStressEnergyDerivation/Audit.lean}. Review and check status are reported by the linked LeanPool PR; submission is distinct from acceptance. Lean checks logical consequences of the specified finite mathematical model, not whether that model describes nature. Greg D. Partin directed the research and used AI assistance for formalization, verification, and preparation of this manuscript. The source code retains its MIT license. This manuscript is licensed under \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{noether} E. Noether, Invariant variation problems (1918), English translation, \emph{Transport Theory and Statistical Physics} 1(3), 186--207 (1971). \href{https://doi.org/10.1080/00411457108231446}{doi:10.1080/00411457108231446}.
+\bibitem{marsden} J. E. Marsden and M. West, Discrete mechanics and variational integrators, \emph{Acta Numerica} 10, 357--514 (2001). \href{https://doi.org/10.1017/S096249290100006X}{doi:10.1017/S096249290100006X}.
+\bibitem{core} G. D. Partin, C19Core: Variational Dynamics, Conservation, and Controlled Long-Wave Approximation for a Reciprocal Two-Field Lattice (2026). \href{https://doi.org/10.5281/zenodo.25642150}{doi:10.5281/zenodo.25642150}; \href{https://github.com/gpartin/C19Core/tree/57b1b5123c87c1682579c48e507bd1827476f6d5}{exact Core source pin}.
+\bibitem{phase} G. D. Partin, Exact phase-link conservation from a finite two-field lattice action: A machine-checked discrete Noether theorem (2026). \href{https://doi.org/10.5281/zenodo.25642143}{doi:10.5281/zenodo.25642143}.
+\bibitem{source} G. D. Partin, LeanStressEnergyDerivation, \href{https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c}{immutable source snapshot} (2026).
+\bibitem{pool} LeanPool, C19 stress-energy: native energy transport and causal cones, \href{https://github.com/LeanPool/lean-pool/pull/1599}{pull request 1599} (2026).
+\end{thebibliography}
+\end{document}
+
+
+
