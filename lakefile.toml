@@ -7,4 +7,4 @@ name = "LeanStressEnergyDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "57b1b5123c87c1682579c48e507bd1827476f6d5"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
